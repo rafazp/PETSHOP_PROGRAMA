@@ -1,0 +1,439 @@
+/* src/index.css */
+
+/* === RESET BÁSICO E FONTES === */
+:root {
+  /* Paleta de Cores "Amigo Fiel" */
+  --cor-primaria: #0077b6; /* Azul confiável */
+  --cor-secundaria: #fca311; /* Laranja amigável (pata, coleira) */
+  --cor-fundo: #f8f9fa;
+  --cor-fundo-elemento: #ffffff;
+  --cor-texto: #333333;
+  --cor-borda: #dee2e6;
+  --cor-sucesso: #28a745;
+  --cor-erro: #dc3545;
+  --cor-alerta-fundo: #fff3cd;
+  --cor-alerta-texto: #856404;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* === LAYOUT E HEADER (DO Layout.jsx) === */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--cor-fundo-elemento);
+  border-bottom: 2px solid var(--cor-primaria);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.app-header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+}
+
+.app-header .user-info {
+  font-weight: 500;
+}
+
+.app-nav a {
+  margin: 0 0.75rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.app-nav a:hover {
+  color: var(--cor-primaria);
+}
+
+main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: var(--cor-primaria);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 0.5rem;
+}
+
+/* === BOTÕES === */
+button, .button {
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  background-color: var(--cor-primaria);
+  color: white;
+}
+
+button:hover, .button:hover {
+  opacity: 0.85;
+}
+
+/* Botão secundário (ex: Editar, Logout) */
+button.btn-secundario {
+  background-color: #6c757d;
+}
+
+/* Botão de perigo (ex: Excluir) */
+button.btn-perigo {
+  background-color: var(--cor-erro);
+}
+
+/* Botão de destaque (ex: Nova Venda) */
+button.btn-destaque {
+  background-color: var(--cor-secundaria);
+  color: #111;
+}
+
+/* === FORMULÁRIOS (Login, Vendas, Busca) === */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="date"],
+input[type="tel"],
+select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 5px;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.form-grupo {
+  margin-bottom: 1rem;
+}
+
+.form-grupo label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* Layout de formulário em linha (ex: Vendas) */
+.form-inline {
+  display: flex;
+  flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+  gap: 1.5rem;
+  align-items: flex-end;
+  background-color: var(--cor-fundo-elemento);
+  padding: 1.5rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-inline .form-grupo {
+  flex: 1; /* Faz os campos crescerem */
+  min-width: 150px; /* Largura mínima antes de quebrar */
+  margin-bottom: 0;
+}
+
+.form-inline button {
+  height: fit-content;
+}
+
+/* === TELA DE LOGIN === */
+.login-container {
+  max-width: 450px;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background-color: var(--cor-fundo-elemento);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2 {
+  text-align: center;
+  border-bottom: none;
+  margin-bottom: 2rem;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* === TABELAS (Produtos, Clientes) === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background-color: var(--cor-fundo-elemento);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  overflow: hidden; /* Para o border-radius funcionar no header */
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+thead th {
+  background-color: #f1f3f5;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+td .acoes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* === ALERTAS E CLASSES ESPECIAIS === */
+
+/* Alerta de erro (Login, Vendas) */
+.alerta-erro {
+  padding: 0.75rem;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+/* Resumo da Venda */
+.alerta-sucesso {
+  padding: 1.5rem;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+  border-radius: 5px;
+  margin-top: 1.5rem;
+}
+
+.alerta-sucesso h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Alerta de Estoque Baixo (Produtos) */
+.estoque-baixo {
+  background-color: var(--cor-alerta-fundo) !important;
+  color: var(--cor-alerta-texto);
+  font-weight: bold;
+}
+
+.estoque-baixo .icone-alerta {
+  margin-right: 8px;
+}
+
+/* Dashboard */
+.dashboard-botoes {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.dashboard-botoes button,
+.dashboard-botoes .button {
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+/*ESTILOS DO MODAL*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--cor-fundo-elemento);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-close-btn:hover {
+  color: var(--cor-texto);
+}
+
+.modal-body {
+  padding-top: 0.5rem;
+}
+
+/* Classe para erros de validação */
+.alerta-erro-campo {
+  color: var(--cor-erro);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* === LAYOUT DA PÁGINA DE VENDAS === */
+
+.form-inline {
+  /* Pode apagar o conteúdo antigo se tiver */
+}
+
+/* O novo container do formulário usa Grid */
+.vendas-form-container {
+  display: grid;
+  /* Cria 3 colunas, a última é um pouco menor */
+  grid-template-columns: 2fr 2fr 1.5fr; 
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* Estilo de cada "caixa" (Cliente, Produto, Venda) */
+.vendas-form-grupo {
+  background-color: var(--cor-fundo-elemento);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  height: 100%; /* Faz todas as colunas terem a mesma altura */
+}
+
+.vendas-form-grupo h4 {
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 0.5rem;
+}
+
+/* Ajusta o select para ter um limite de altura e scroll */
+.vendas-form-grupo select {
+  max-height: 150px; /* Limita a altura para não ficar gigante */
+}
+
+/* Media Query para telas pequenas (celulares) */
+@media (max-width: 900px) {
+  .vendas-form-container {
+    /* Em telas menores, vira 1 coluna */
+    grid-template-columns: 1fr; 
+  }
+}
+
+/* src/index.css (adicionar ao final) */
+
+/* === ESTILOS DO DASHBOARD === */
+
+.dashboard-subtitulo {
+  color: var(--cor-texto);
+  font-weight: 500;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Grid para os cards de estatística */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas de tamanho igual */
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.stat-card {
+  background-color: var(--cor-fundo-elemento);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-left: 5px solid var(--cor-primaria); /* Borda azul */
+}
+
+.stat-card h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--cor-texto);
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none; /* Remove borda do h4 dentro do card */
+  padding: 0;
+}
+
+.stat-numero {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+}
+
+/* Destaque para o card de estoque baixo */
+.stat-card.low-stock {
+  border-left-color: var(--cor-erro); /* Borda vermelha */
+}
+.stat-card.low-stock .stat-numero {
+  color: var(--cor-erro); /* Número vermelho */
+}
+
+/* Lista de produtos no card */
+.stat-lista {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.stat-lista li {
+  margin-bottom: 0.25rem;
+}
+
+/* Responsividade para os cards */
+@media (max-width: 768px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr; /* 1 coluna em telas menores */
+  }
+}
